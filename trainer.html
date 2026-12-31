@@ -14,6 +14,22 @@
     
 <style>
   /* RAWWAYFIT light dashboard theme */
+  body.rw-trainer-embedded .rw-trainer-top,
+  body.rw-trainer-embedded #loginPanel,
+  body.rw-trainer-embedded #passwordRecoveryPanel,
+  body.rw-trainer-embedded .rw-hero,
+  body.rw-trainer-embedded .rw-footer {
+    display: none !important;
+  }
+
+  body.rw-trainer-embedded .rw-shell {
+    width: min(100%, 1180px);
+    padding: 14px 18px 32px;
+  }
+
+  body.rw-trainer-embedded .rw-hero {
+    padding: 20px 22px;
+  }
   body.rw-trainer-auth {
     background: #f8fafc;
     color: #111827;
@@ -342,6 +358,60 @@ body > * {
   #loginPanel h2 {
     font-size: 23px !important;
   }
+}
+
+  @media (max-width: 700px) {
+    body.rw-trainer-embedded {
+      overflow-x: hidden;
+    }
+
+    body.rw-trainer-embedded .rw-shell {
+      width: 100%;
+      max-width: 100%;
+      padding: 10px 10px 24px;
+    }
+
+    body.rw-trainer-embedded .rw-dashboard-grid,
+    body.rw-trainer-embedded .rw-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.rw-trainer-embedded .rw-card,
+    body.rw-trainer-embedded .rw-field {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    body.rw-trainer-embedded .rw-table-wrap {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body.rw-trainer-embedded .rw-actions,
+    body.rw-trainer-embedded .rw-client-pagination,
+    body.rw-trainer-embedded .rw-trainer-session-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      width: 100%;
+    }
+
+    body.rw-trainer-embedded .rw-actions > *,
+    body.rw-trainer-embedded .rw-trainer-session-actions > *,
+    body.rw-trainer-embedded .rw-client-pagination > * {
+      width: 100%;
+      min-height: 44px;
+    }
+  }
+
+.rw-field select,
+.rw-dashboard-grid select {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 </style>

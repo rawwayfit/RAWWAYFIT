@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Central Admin Portal | RAWWAYFIT</title>
+  <link id="rw-favicon" rel="icon" type="image/png" href="https://wwsiwomvwfqrjufgyfgp.supabase.co/storage/v1/object/public/images/favicon-img/favicon-03.png">
+  <link rel="stylesheet" href="central-admin.css">
+</head>
+<body>
+<section id="loginScreen" class="login-screen">
+  <form id="loginForm" class="login-card">
+    <p class="eyebrow">RAWWAYFIT</p><h1>Central Admin Portal</h1>
+    <p>Sign in with an authorized administrator account.</p>
+    <label for="loginEmail">Email
+      <input id="loginEmail" type="email" autocomplete="username" required>
+    </label>
+    <label for="loginPassword">Password
+      <input id="loginPassword" type="password" autocomplete="current-password" required>
+    </label>
+    <button id="loginButton" type="submit">Sign in</button>
+    <p id="loginMessage" role="status" aria-live="polite"></p>
+  </form>
+</section>
+<div id="portal" hidden>
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+  <aside id="sidebar" class="sidebar">
+    <div class="brand">RAWWAYFIT <small>CENTRAL ADMIN</small></div>
+    <nav>
+      <button data-view="dashboard" class="active">Dashboard</button>
+      <button data-view="trainer">Trainer Management</button>
+      <button data-view="feedback">Feedback Management</button>
+      <button data-view="brand">Brand &amp; Website Images</button>
+      <button data-view="media">Image Management</button>
+      <button data-view="videos">Video Management</button>
+      <button id="logoutButton" class="logout">Logout</button>
+    </nav>
+  </aside>
+  <main>
+    <header class="topbar">
+      <button id="menuButton" type="button" aria-label="Toggle navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+      <div class="topbar-title"><strong id="viewTitle">Dashboard</strong><span id="adminEmail"></span></div>
+      <img id="adminProfilePhoto" class="admin-profile-photo" alt="Trainer profile photo" width="42" height="42">
+    </header>
+    <section id="dashboardView" class="view active">
+      <h1>Admin Dashboard</h1><p>Manage RAWWAYFIT from one secure portal.</p>
+      <div class="stats">
+        <article><span>Total clients</span><strong id="clientCount" aria-live="polite">—</strong></article>
+        <article><span>Feedback entries</span><strong id="feedbackCount" aria-live="polite">—</strong></article>
+        <article><span>Website images</span><strong id="mediaCount" aria-live="polite">—</strong></article>
+        <article><span>Published images</span><strong id="publishedMediaCount" aria-live="polite">—</strong></article>
+        <article><span>Published videos</span><strong id="videoCount" aria-live="polite">—</strong></article>
+      </div>
+      <section class="recent-panel" aria-labelledby="recentActivityTitle">
+        <h2 id="recentActivityTitle">Recent activity</h2>
+        <div id="recentActivity" class="recent-list" aria-live="polite">
+          Loading recent activity…
+        </div>
+      </section>
+      <div class="quick"><button data-go="trainer">Open Trainer Management</button><button data-go="feedback">Review Feedback</button><button data-go="media">Manage Images</button><button data-go="videos">Manage Videos</button></div>
+    </section>
+    <section id="trainerView" class="view"><iframe src="trainer.html?embedded=1" title="Trainer Management"></iframe></section>
+    <section id="feedbackView" class="view"><iframe src="feedback-admin.html?embedded=1" title="Feedback Admin"></iframe></section>
+    <section id="brandView" class="view">
+      <h1>Brand &amp; Website Images</h1>
+      <div class="single-media-grid" aria-label="Brand and website image sections">
+        <article id="mainLogoActive" class="single-media-card"></article>
+        <article id="faviconActive" class="single-media-card"></article>
+        <article id="heroActive" class="single-media-card"></article>
+        <article id="trainerActive" class="single-media-card"></article>
+      </div>
+      <div class="panel content-manager-form">
+        <form id="brandMediaForm">
+          <label for="brandMediaCategory">Content type</label>
+          <div class="custom-select" data-native-select="brandMediaCategory">
+            <select id="brandMediaCategory" name="brandMediaCategory" class="native-select" required>
+              <option value="main-logo">Main Logo</option>
+              <option value="favicon">Favicon</option>
+              <option value="hero">Hero Photo</option>
+              <option value="trainer">Trainer Photo</option>
+            </select>
+          </div>
+          <input id="brandMediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif">
+          <div id="brandMediaPreview" class="media-preview" hidden>
+            <img id="brandMediaPreviewImage" alt="Selected brand image preview">
+          </div>
+          <button id="brandMediaSubmitButton" type="submit">Upload / Replace</button>
+          <div id="brandMediaSubmitStatus" class="submit-status" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+    <section id="mediaView" class="view">
+      <h1>Image Management</h1>
+      <div class="panel content-manager-form">
+        <form id="mediaForm">
+          <label for="mediaCategory">Content type</label>
+          <div class="custom-select" data-native-select="mediaCategory">
+            <select id="mediaCategory" name="mediaCategory" class="native-select" required>
+              <option value="certifications">Certifications Photos</option>
+              <option value="trainer-journey">Trainer Journey Photos</option>
+              <option value="testimonials">Testimonials Photos</option>
+            </select>
+          </div>
+          <input id="mediaTitle" placeholder="Image title" required>
+          <textarea id="mediaDescription" placeholder="Image description"></textarea>
+          <label for="mediaOrder">Display order</label>
+          <input id="mediaOrder" type="number" min="0" value="0">
+          <input id="mediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif">
+          <div id="mediaPreview" class="media-preview" hidden>
+            <img id="mediaPreviewImage" alt="Selected image preview">
+          </div>
+          <label class="publish-toggle-row" for="mediaPublished">
+            <input id="mediaPublished" name="mediaPublished" type="checkbox" value="published" checked>
+            <span class="publish-toggle-copy">
+              <strong>Publish immediately</strong>
+              <small>Make this image visible on the public website after uploading.</small>
+            </span>
+          </label>
+          <button id="mediaSubmitButton" type="submit">Upload / Save</button>
+          <div id="mediaSubmitStatus" class="submit-status" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+      <div class="toolbar image-toolbar">
+        <input id="mediaSearch" placeholder="Search images">
+        <div class="custom-select" data-native-select="mediaFilter">
+          <select id="mediaFilter" name="mediaFilter" class="native-select">
+            <option value="">All content types</option>
+            <option value="certifications">Certifications Photos</option>
+            <option value="trainer-journey">Trainer Journey Photos</option>
+            <option value="testimonials">Testimonials Photos</option>
+          </select>
+        </div>
+      </div>
+      <div id="mediaList" class="media-grid"></div>
+    </section>
+    <section id="videosView" class="view">
+      <h1>Video Management</h1>
+      <form id="videoForm" class="panel content-manager-form">
+        <input id="videoTitle" placeholder="Video title" required>
+        <input id="videoUrl" type="url" placeholder="YouTube or Instagram URL" required>
+        <textarea id="videoDescription" placeholder="Video description"></textarea>
+        <label for="videoOrder">Display order</label>
+        <div class="custom-select" data-native-select="videoOrder">
+          <select id="videoOrder" name="videoOrder" class="native-select">
+            <option value="">Unassigned</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </div>
+        <p id="videoUrlError" class="field-error" role="alert"></p>
+        <div id="videoPreview" class="video-preview" hidden></div>
+        <button id="videoSubmitButton" type="submit">Save video</button>
+        <div id="videoSubmitStatus" class="submit-status" role="status" aria-live="polite" hidden></div>
+      </form>
+      <div class="toolbar">
+        <input id="videoSearch" placeholder="Search testimonial videos">
+      </div>
+      <div id="videoList" class="list"></div>
+    </section>
+    <div id="toast" role="status"></div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="rawwayfit-config.js"></script>
+<script src="central-admin.js"></script>
+<script src="dynamic-favicon.js"></script>
+</body>
+</html>

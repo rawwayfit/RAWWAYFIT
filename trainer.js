@@ -8,6 +8,12 @@
 
   const $ = (id) => document.getElementById(id);
   const cfg = window.RAW_WAY_FIT_CONFIG || {};
+  const isEmbeddedInAdmin =
+    new URLSearchParams(window.location.search).get("embedded") === "1";
+
+  if (isEmbeddedInAdmin) {
+    document.body.classList.add("rw-trainer-embedded");
+  }
 
   let supabaseClient = null;
   let allAssessments = [];
@@ -121,7 +127,20 @@
       );
     }
 
-    return Boolean(data && data.user_id === user.id);
+    if (data && data.user_id === user.id) return true;
+
+    const { data: adminData, error: adminError } = await client
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (adminError) {
+      console.error("Central admin authorization check failed:", adminError);
+      throw new Error("Unable to verify central admin access.");
+    }
+
+    return Boolean(adminData && adminData.user_id === user.id);
   }
 
   // --------------------------------------------------
@@ -130,7 +149,10 @@
 
   function showDashboard(isLoggedIn) {
     if (loginPanel) {
-      loginPanel.classList.toggle("rw-hidden", isLoggedIn);
+      loginPanel.classList.toggle(
+        "rw-hidden",
+        isEmbeddedInAdmin || isLoggedIn
+      );
     }
 
     if (dashboardPanel) {
@@ -150,7 +172,10 @@
     }
 
     if (signOutButton) {
-      signOutButton.classList.toggle("rw-hidden", !isLoggedIn);
+      signOutButton.classList.toggle(
+        "rw-hidden",
+        !isLoggedIn || isEmbeddedInAdmin
+      );
     }
   }
 
@@ -158,7 +183,10 @@
     passwordRecoveryActive = active;
 
     if (passwordRecoveryPanel) {
-      passwordRecoveryPanel.classList.toggle("rw-hidden", !active);
+      passwordRecoveryPanel.classList.toggle(
+        "rw-hidden",
+        isEmbeddedInAdmin || !active
+      );
     }
 
     if (loginPanel) {
@@ -222,6 +250,13 @@
 
     if (show) {
       clearDashboardData();
+
+      if (isEmbeddedInAdmin) {
+        const embeddedSignOut = $("accessDeniedSignOut");
+        if (embeddedSignOut) {
+          embeddedSignOut.classList.add("rw-hidden");
+        }
+      }
 
       if (loginPanel) loginPanel.classList.add("rw-hidden");
       if (dashboardPanel) dashboardPanel.classList.add("rw-hidden");
@@ -1454,7 +1489,14 @@
           authorizationCheckInProgress = false;
         }
       } else {
-        showDashboard(false);
+        if (isEmbeddedInAdmin) {
+          showAccessDenied(
+            true,
+            "Your Central Admin session is missing. Return to the central portal and sign in again."
+          );
+        } else {
+          showDashboard(false);
+        }
       }
 
       client.auth.onAuthStateChange((event) => {

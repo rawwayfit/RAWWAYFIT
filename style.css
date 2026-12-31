@@ -1547,3 +1547,65 @@ select {
 .phone-icon:hover {
     transform: scale(1.1);
 }
+
+/* =====================================================
+   CONSISTENT NATIVE DROPDOWN DESIGN
+===================================================== */
+.feedback-rating-select,
+.form-group select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 46px;
+  padding: 11px 42px 11px 13px;
+  border: 1px solid #333;
+  border-radius: 10px;
+  background-color: #080808;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #ef233c 50%),
+    linear-gradient(135deg, #ef233c 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) calc(50% - 2px),
+    calc(100% - 13px) calc(50% - 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+
+.feedback-rating-select:hover,
+.form-group select:hover {
+  border-color: #ef233c;
+  background-color: #111;
+}
+
+.feedback-rating-select:focus-visible,
+.form-group select:focus-visible {
+  outline: 3px solid rgb(239 35 60 / 18%);
+  outline-offset: 2px;
+  border-color: #ef233c;
+  box-shadow: 0 0 0 1px rgb(239 35 60 / 12%);
+}
+
+.feedback-rating-select:disabled,
+.form-group select:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  background-color: #171717;
+}
+.feedback-rating-select option,
+.form-group select option {
+  background: #080808;
+  color: #fff;
+}
+select.feedback-rating-select,
+.form-group select {
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
